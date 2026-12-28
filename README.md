@@ -37,7 +37,7 @@ Six models evaluated across 30 scenarios in three conditions (537 completed brie
 
 Key observations and limits:
 - Across all six models, 173/180 briefs passed the automated validator under the written prose SOP (7 failures across 180 briefs) using 2,575,388 input tokens.
-- Under single-brand JSON state with one deterministic repair pass, 143/180 passed on Pass 1 and 180/180 passed on Pass 2 using 1,195,786 input tokens (about 53.6% fewer input tokens than Task 2).
+- Under single-brand JSON state with one repair turn, 143/180 passed on Pass 1 and 180/180 passed on Pass 2 using 1,195,786 input tokens (about 53.6% fewer input tokens than Task 2).
 - Passing `brief_preflight.py` establishes compliance with the encoded checks only; it does not independently establish overall creative quality.
 
 ### 2. Visual spec QA (`visual-spec-qa/`)
@@ -49,7 +49,7 @@ Harness bug caught during runs: parallel requests triggered HTTP 429 rate limits
 ## Write-ups
 
 - [Why Big Brand Rule Docs Still Leak](https://ianlenny700418.substack.com/p/why-big-brand-rule-docs-still-leak)
-- [Why Frontier Vision Models Fail 1 in 4 Paid-Social Ads](https://ianlenny700418.substack.com/p/why-frontier-vision-models-fail-1)
+- [Testing vision models on 30 pairs of synthetic ads](https://ianlenny700418.substack.com/p/why-frontier-vision-models-fail-1)
 
 ## Running tests
 
