@@ -1,0 +1,68 @@
+{
+  "spec_version": "2.0",
+  "license": "Apache-2.0",
+  "description": "Universal static-ad creative brief deterministic pre-flight rules (Apache 2.0 public release).",
+  "valid_render_modes": ["photo_plus_code", "ai_scene_plus_code", "all_in_one_ai", "iphone_shoot"],
+  "valid_visual_styles": ["studio", "editorial", "raw_phone_ugc", "native_paper"],
+  "valid_ad_archetypes": [
+    "product_card",
+    "split_comparison",
+    "editorial_card",
+    "editorial_diagram",
+    "zero_product",
+    "native_story",
+    "native_text"
+  ],
+  "valid_reference_roles": [
+    "layout_swipe",
+    "real_texture_photo",
+    "studio_text_truth",
+    "brand_logo",
+    "base_photo"
+  ],
+  "valid_aspect_ratios": ["4:5", "3:4", "9:16", "1:1"],
+  "archetype_word_caps": {
+    "product_card": 35,
+    "split_comparison": 42,
+    "editorial_card": 45,
+    "editorial_diagram": 48,
+    "zero_product": 35,
+    "native_story": 55,
+    "native_text": 45
+  },
+  "hard_punctuation_bans": [
+    {
+      "code": "banned_em_dash",
+      "pattern": "\\u2014|--",
+      "severity": "FAIL",
+      "message": "Banned em-dash or double-hyphen detected in ad copy."
+    },
+    {
+      "code": "banned_claim_asterisk",
+      "pattern": "(?:[A-Za-z0-9%)]\\*(?!\\*)|(?<!\\*)\\*[A-Za-z])",
+      "severity": "FAIL",
+      "message": "Banned claim/footnote asterisk (*) attached to ad copy."
+    },
+    {
+      "code": "banned_ai_cliche_read_label",
+      "pattern": "\\bread\\s+the\\s+(?:back|label)\\b",
+      "severity": "FAIL",
+      "message": "Retired AI-cliche 'Read the back' / 'Read the label' framing banned; use concrete buyer language instead."
+    }
+  ],
+  "negative_scene_patterns": [
+    "\\bno\\s+(?:messy|clutter|people|faces|text|logo|watermarks?|shadows?|glare|reflections?|backgrounds?|bottles?|hands?)\\b",
+    "\\bdo\\s+not\\s+(?:include|show|add|copy|render|put|draw|use)\\b",
+    "\\bavoid\\s+(?:showing|adding|messy|clutter|bright|dark|cgi|plastic)\\b",
+    "\\bwithout\\s+(?:any\\s+)?(?:messy|clutter|people|faces|text|logos?|watermarks?|glare|bottles?)\\b",
+    "\\bzero\\s+(?:faces|people|clutter|text|glare)\\b",
+    "\\bremoved\\b"
+  ],
+  "raw_phone_only_patterns": [
+    "\\bf/2\\.2\\b",
+    "\\biphone\\s+lens\\b",
+    "\\bhandheld\\s+iphone\\b",
+    "\\bphone\\s+sensor\\s+grain\\b",
+    "\\bfake\\s+bokeh\\b"
+  ]
+}

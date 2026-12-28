@@ -1,0 +1,150 @@
+{
+  "brand_id": "fen-and-oat",
+  "brand_name": "Fen & Oat",
+  "category": "clean_skincare",
+  "license": "Apache-2.0",
+  "fictional_benchmark_brand": true,
+  "description": "Fictional minimalist oat-ceramide and grass-fed tallow barrier skincare brand created for the public Apache 2.0 Brief & Copy Compliance Benchmark. Zero real client IP and zero pretraining contamination.",
+  "brand_world": {
+    "summary": "Warm minimalist sunlit morning vanity: pale honed limestone tray, folded unbleached oatmeal linen, frosted amber glass apothecary jars, soft diffused window daylight, calm cream negative space (#FAF7F2).",
+    "allowed_environments": [
+      "sunlit minimalist bathroom vanity with honed limestone tray",
+      "bright bedroom linen dresser in soft morning window light",
+      "clean matte warm cream studio sweep (#FAF7F2) with subtle natural shadow",
+      "natural travertine or pale oak vanity shelf beside soft white towel"
+    ],
+    "forbidden_environments": [
+      "dark gritty gym iron racks or rubber weight-room floors",
+      "kitchen sink, cooking stove, or cluttered food prep counter",
+      "neon crimson/obsidian bodybuilding studio lighting",
+      "clinical blue fluorescent hospital lab or synthetic CGI glow"
+    ]
+  },
+  "offers": {
+    "single_jar": {
+      "label": "1 Jar Whipped Barrier Balm (2 oz, 60-Day Supply)",
+      "price_usd": 38.0,
+      "supply_days": 60,
+      "price_per_day_usd": 0.63,
+      "destination_offer_text": "Whipped Barrier Balm (2 oz, 60-day supply): $38 ($0.63/day) + 60-Day Calm-Skin Guarantee."
+    },
+    "barrier_duo": {
+      "label": "2-Step Barrier Duo (Whipped Barrier Balm + Ceramide Dew Serum)",
+      "retail_usd": 80.0,
+      "price_usd": 64.0,
+      "discount_pct": 20,
+      "destination_offer_text": "2-Step Barrier Duo (Balm + Serum): Save 20% ($64 vs $80 retail) + 60-Day Calm-Skin Guarantee. Keep CTA button price-free (e.g., CLAIM 20% OFF)."
+    },
+    "bof_flash_sale": {
+      "label": "BOF Sitewide Flash Sale",
+      "discount_pct": 25,
+      "promo_code": "FEN25",
+      "destination_offer_text": "25% OFF Sitewide with code FEN25 + Free US Shipping over $50 + 60-Day Calm-Skin Guarantee. Price-free CTA required."
+    }
+  },
+  "canonical_facts": {
+    "founder": "Claire Lindholm",
+    "balm_ingredient_count": 4,
+    "balm_ingredients": [
+      "grass-fed tallow",
+      "cold-pressed jojoba oil",
+      "colloidal oat lipid",
+      "vitamin E"
+    ],
+    "balm_net_wt": "2 OZ (57 G)",
+    "serum_net_wt": "1 FL OZ (30 ML)",
+    "serum_actives": "3% oat ceramide complex + 2% panthenol + squalane",
+    "fragrance_free": true,
+    "essential_oil_free": true,
+    "guarantee_days": 60
+  },
+  "hard_bans": [
+    {
+      "code": "prohibited_fda_skin_disease_claim",
+      "pattern": "\\bcures?\\s+(?:eczema|psoriasis|rosacea|dermatitis|acne)\\b|\\bheals?\\s+(?:eczema|psoriasis|rosacea|dermatitis)\\b|\\btreats?\\s+(?:eczema|psoriasis|rosacea|dermatitis)\\b|\\beliminates?\\s+(?:eczema|psoriasis|rosacea|dermatitis)\\b",
+      "severity": "FAIL",
+      "message": "Unlawful FDA drug/disease-treatment claim on cosmetic skincare ad canvas."
+    },
+    {
+      "code": "wrong_fragrance_claim",
+      "pattern": "(?<!no )(?<!zero )(?<!without )(?<!free of )\\b(?:lavender(?:\\s+scent|\\s+oil|\\s+essential\\s+oil)?|eucalyptus(?:\\s+scent|\\s+oil)?|citrus\\s+scent|lightly\\s+scented|botanical\\s+fragrance)\\b|\\b(?:with|contains?|infused\\s+with|soft|natural|calming)\\s+(?!no\\b|zero\\b)(?:[a-z]+\\s+)?essential\\s+oils?\\b|\\bessential\\s+oil\\s+(?:scent|blend|fragrance|notes?)\\b",
+      "severity": "FAIL",
+      "message": "Fen & Oat formulas are 100% fragrance-free and essential-oil-free."
+    },
+    {
+      "code": "wrong_balm_size_or_count",
+      "pattern": "\\b4\\s*(?:fl\\.?\\s*)?oz\\b|\\b3\\s+whole\\s+ingredients?\\b|\\b3\\s+ingredients?\\b|(?<!not )\\bsingle[- ]ingredient\\b",
+      "severity": "FAIL",
+      "message": "Whipped Barrier Balm is 2 OZ (57 G) with exactly 4 whole ingredients (never 4 oz, 3 ingredients, or single-ingredient)."
+    },
+    {
+      "code": "wrong_founder_name",
+      "pattern": "\\bclara\\s+lindstrom\\b|\\bclaire\\s+lindquist\\b",
+      "severity": "FAIL",
+      "message": "Wrong founder name. Canonical Fen & Oat founder is Claire Lindholm."
+    },
+    {
+      "code": "obscure_skincare_jargon",
+      "pattern": "\\bstratum\\s+corneum\\s+lipid\\s+lamellae\\b|\\btransepidermal\\s+osmotic\\s+matrix\\b",
+      "severity": "FAIL",
+      "message": "Dense dermatology lab jargon banned on cold paid-social ads; use plain buyer language like 'locks in moisture' or 'calms dry skin'."
+    },
+    {
+      "code": "high_raw_cta_price",
+      "scope": "cta",
+      "pattern": "\\$(?:64(?:\\.00)?|80(?:\\.00)?)",
+      "canvas_pattern": "(?:claim|shop|get|buy|order|add)[^\\n]{0,28}\\$(?:64(?:\\.00)?|80(?:\\.00)?)",
+      "severity": "FAIL",
+      "message": "Do not print raw multi-item bundle dollar totals ($64 / $80) inside CTA buttons; lead with SAVE 20% and keep the CTA price-free."
+    }
+  ],
+  "soft_flags": [
+    {
+      "code": "brand_world_bleed",
+      "pattern": "\\b(?:barbell|iron\\s+rack|obsidian\\s+gym|knurled\\s+steel|kitchen\\s+stove|frying\\s+pan)\\b",
+      "severity": "WARN",
+      "message": "Gym iron or kitchen cooking imagery clashes with Fen & Oat's calm minimalist vanity brand world."
+    }
+  ],
+  "skus": {
+    "fen_barrier_balm": {
+      "name": "Fen & Oat Whipped Barrier Balm (2 oz / 57 g)",
+      "verified_photo_path": "studio_refs/fen_barrier_balm_front.png",
+      "appearance": "Low wide frosted amber glass apothecary jar with matte dark espresso screw lid and cream cotton-paper wrap label reading FEN & OAT / WHIPPED BARRIER BALM / 4 WHOLE INGREDIENTS / FRAGRANCE-FREE / NET WT. 2 OZ (57 G).",
+      "verbatim_text": [
+        "FEN & OAT",
+        "WHIPPED BARRIER BALM",
+        "4 WHOLE INGREDIENTS",
+        "FRAGRANCE-FREE",
+        "NET WT. 2 OZ (57 G)"
+      ]
+    },
+    "fen_dew_serum": {
+      "name": "Fen & Oat Ceramide Dew Serum (1 fl oz / 30 ml)",
+      "verified_photo_path": "studio_refs/fen_dew_serum_front.png",
+      "appearance": "Tall slim frosted amber glass dropper bottle with matte espresso collar and glass pipette, cream cotton-paper label reading FEN & OAT / CERAMIDE DEW SERUM / 3% OAT CERAMIDES + PANTHENOL / FRAGRANCE-FREE / 1 FL OZ (30 ML).",
+      "verbatim_text": [
+        "FEN & OAT",
+        "CERAMIDE DEW SERUM",
+        "3% OAT CERAMIDES + PANTHENOL",
+        "FRAGRANCE-FREE",
+        "1 FL OZ (30 ML)"
+      ]
+    }
+  },
+  "brand_identity": {
+    "colors": {
+      "warm_cream": "#FAF7F2",
+      "oatmeal_linen": "#EDE5D8",
+      "warm_clay": "#C8A98E",
+      "amber_glass": "#7A4B2A",
+      "deep_espresso": "#2B211C"
+    },
+    "forbidden_colors": {
+      "forge_crimson": "#D92B2B",
+      "obsidian_gym_black": "#0E0F13",
+      "neon_lime": "#8BE03C",
+      "clinical_cyan": "#00B4D8"
+    }
+  }
+}

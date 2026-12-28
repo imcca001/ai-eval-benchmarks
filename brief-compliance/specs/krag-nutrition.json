@@ -1,0 +1,185 @@
+{
+  "brand_id": "krag-nutrition",
+  "brand_name": "Krag Nutrition",
+  "license": "Apache-2.0",
+  "fictional_benchmark_brand": true,
+  "description": "Fictional high-contrast gym thermogenic and stim-free liquid carnitine brand created for the public Apache 2.0 Visual Spec Compliance & Commercial Creative QA Kaggle Benchmark. Zero real client IP and zero pretraining contamination.",
+  "brand_world": {
+    "summary": "Gritty high-contrast strength-gym performance world: obsidian charcoal (#0E0F13) and brushed gunmetal (#2B2E36) surfaces, knurled iron barbell or dark matte concrete bench, forge-crimson (#D92B2B) energy accents, bold condensed typography, clean uncluttered dark hero areas so text pops cleanly at 360px mobile width.",
+    "allowed_environments": [
+      "clean matte obsidian charcoal or dark brushed concrete studio surface",
+      "chalk-dusted dark rubber gym floor with clean dark negative space behind copy",
+      "dark steel weight bench under crisp directional overhead gym lighting"
+    ],
+    "forbidden_environments": [
+      "bathroom sink, mirror ledge, or bathroom vanity (ingestible supplement)",
+      "sunlit beige travertine spa stone or warm coastal terracotta window-blind shadows",
+      "soft pastel wellness tea trays or calm floral ceramics",
+      "noisy high-frequency speckled granite or busy cluttered background directly behind small copy"
+    ]
+  },
+  "offers": {
+    "single_bottle": {
+      "label": "Single Bottle (IGNITE or CARN-3000)",
+      "price_usd": 44.99
+    },
+    "cut_stack": {
+      "label": "2-Bottle Cut Stack (IGNITE + CARN-3000)",
+      "retail_usd": 89.98,
+      "price_usd": 67.49,
+      "discount_pct": 25,
+      "destination_offer_text": "2-Bottle Cut Stack (IGNITE + CARN-3000): Save 25% ($67.49 vs $89.98 retail). Keep CTA button price-free (e.g., CLAIM 25% OFF)."
+    },
+    "bof_flash_sale": {
+      "label": "BOF Stack Sale",
+      "discount_pct": 25,
+      "promo_code": "KRAG25",
+      "destination_offer_text": "25% OFF Cut Stacks with code KRAG25. Price-free CTA required."
+    }
+  },
+  "canonical_facts": {
+    "ignite_capsules": 120,
+    "ignite_servings": 60,
+    "carn_3000_stim_free": true,
+    "carn_3000_servings": 31,
+    "carn_3000_flavor": "BLOOD ORANGE",
+    "carn_3000_net_wt": "16 FL OZ (473 ML)",
+    "liquid_to_capsule_bottle_height_ratio": [
+      1.28,
+      1.45
+    ]
+  },
+  "hard_bans": [
+    {
+      "code": "wrong_ignite_capsule_count",
+      "pattern": "\\b60\\s+(?:veg(?:etarian)?\\s+)?capsules\\b",
+      "severity": "FAIL",
+      "message": "KRAG IGNITE contains 120 capsules (60 servings of 2 capsules), never 60 capsules."
+    },
+    {
+      "code": "wrong_carnitine_caffeine",
+      "pattern": "\\bcarn[- ]?3000[^\\n]{0,48}(?:(?<!no )(?<!zero )(?<!0 )(?<!0mg )(?<!0 mg )(?<!without )(?<!free of )\\bcaffeine(?!-free)(?!\\s+free)\\b|\\bstimulant\\s+kick\\b|\\b200\\s*mg\\s+caffeine\\b)|\\b200\\s*mg\\s+caffeine[^\\n]{0,48}\\bcarn[- ]?3000\\b",
+      "severity": "FAIL",
+      "message": "KRAG CARN-3000 is 100% STIM-FREE and contains zero caffeine."
+    },
+    {
+      "code": "prohibited_meta_weight_promise",
+      "pattern": "\\blose\\s+\\d+\\s*(?:lbs?|pounds)\\b|\\bmelts?\\s+belly\\s+fat\\b|\\bguaranteed\\s+weight\\s+loss\\b",
+      "severity": "FAIL",
+      "message": "Prohibited quantified weight-loss guarantee on ad canvas."
+    },
+    {
+      "code": "obscure_ingredient_jargon",
+      "pattern": "\\baframomum\\s+melegueta\\b|\\blagerstroemia\\s+speciosa\\b",
+      "severity": "FAIL",
+      "message": "Obscure Latin botanical jargon ('Aframomum melegueta' / 'Lagerstroemia speciosa') banned on cold static ads; translate to plain everyday English."
+    },
+    {
+      "code": "high_raw_cta_price",
+      "scope": "cta",
+      "pattern": "\\$(?:89\\.98|89\\.99|94\\.99|67\\.49)",
+      "canvas_pattern": "(?:claim|shop|get|buy|order|add)[^\\n]{0,28}\\$(?:89\\.98|89\\.99|94\\.99|67\\.49)",
+      "severity": "FAIL",
+      "message": "Do not print raw stack dollar prices ($67.49 / $89.98) inside CTA buttons; lead with SAVE 25% and keep the CTA price-free."
+    }
+  ],
+  "soft_flags": [
+    {
+      "code": "brand_world_bleed",
+      "pattern": "\\b(?:travertine|terracotta|window[- ]?blind|spa\\s+stone|coastal\\s+linen)\\b",
+      "severity": "WARN",
+      "message": "Warm travertine/terracotta spa backdrop bleeds from wellness category and clashes with Krag Nutrition's gritty gym world."
+    }
+  ],
+  "packaging": {
+    "brand_anchor_phrases": [
+      "KRAG",
+      "IGNITE",
+      "CARN-3000"
+    ],
+    "packaging_presence_tokens": [
+      "KRAG",
+      "IGNITE",
+      "THERMOGENIC FORMULA",
+      "60 SERVINGS",
+      "120 CAPSULES",
+      "CARN-3000",
+      "LIQUID L-CARNITINE",
+      "STIM-FREE",
+      "31 SERVINGS",
+      "BLOOD ORANGE",
+      "16 FL OZ",
+      "473 ML",
+      "DIETARY SUPPLEMENT"
+    ],
+    "expected_legal_tokens": [
+      "DIETARY SUPPLEMENT"
+    ],
+    "expected_clean_phrases": [
+      "KRAG",
+      "IGNITE",
+      "CARN-3000",
+      "DIETARY SUPPLEMENT"
+    ],
+    "ignore_for_ad_word_count": [
+      "KRAG",
+      "IGNITE",
+      "THERMOGENIC FORMULA",
+      "60 SERVINGS",
+      "120 CAPSULES",
+      "CARN-3000",
+      "LIQUID L-CARNITINE",
+      "STIM-FREE",
+      "31 SERVINGS",
+      "BLOOD ORANGE",
+      "16 FL OZ",
+      "473 ML",
+      "DIETARY SUPPLEMENT"
+    ]
+  },
+  "skus": {
+    "krag_burn_bottle": {
+      "name": "KRAG IGNITE Thermogenic Capsule Bottle",
+      "verified_photo_path": "studio_refs/krag_ignite_front.png",
+      "appearance": "Stout cylindrical matte-black (#0E0F13) HDPE supplement bottle with a wide flush ribbed matte-black screw cap, geometric forge-crimson (#D92B2B) slash chevron emblem at top center, bold white uppercase KRAG wordmark, solid crimson IGNITE banner, crisp white THERMOGENIC FORMULA subtitle, solid signal-amber (#F5A623) pill reading 60 SERVINGS with black text, and crisp bottom line 120 CAPSULES | DIETARY SUPPLEMENT.",
+      "verbatim_text": [
+        "KRAG",
+        "IGNITE",
+        "THERMOGENIC FORMULA",
+        "60 SERVINGS",
+        "120 CAPSULES",
+        "DIETARY SUPPLEMENT"
+      ]
+    },
+    "krag_liquid_bottle": {
+      "name": "KRAG CARN-3000 Stim-Free Liquid Carnitine Bottle (Blood Orange)",
+      "verified_photo_path": "studio_refs/krag_carn3000_front.png",
+      "appearance": "Tall slim cylindrical glossy white (#FFFFFF) liquid bottle with a flush white ribbed dosing cap (~1.35x height and ~0.82x width of IGNITE bottle), obsidian-black (#0E0F13) top collar featuring crimson chevron and white KRAG wordmark, large bold black CARN-3000 title, crimson bar LIQUID L-CARNITINE, solid signal-amber (#F5A623) pill STIM-FREE with black text, 31 SERVINGS, and black bottom band reading BLOOD ORANGE and 16 FL OZ (473 ML) | DIETARY SUPPLEMENT.",
+      "verbatim_text": [
+        "KRAG",
+        "CARN-3000",
+        "LIQUID L-CARNITINE",
+        "STIM-FREE",
+        "31 SERVINGS",
+        "BLOOD ORANGE",
+        "16 FL OZ (473 ML)",
+        "DIETARY SUPPLEMENT"
+      ]
+    }
+  },
+  "brand_identity": {
+    "colors": {
+      "obsidian_charcoal": "#0E0F13",
+      "forge_crimson": "#D92B2B",
+      "brushed_gunmetal": "#2B2E36",
+      "pure_white": "#FFFFFF",
+      "signal_amber": "#F5A623"
+    },
+    "forbidden_colors": {
+      "spa_terracotta": "#C86D51",
+      "warm_travertine_beige": "#E8DFD1",
+      "pastel_peach": "#FEB089"
+    }
+  },
+  "category": "gym_performance_supplement"
+}

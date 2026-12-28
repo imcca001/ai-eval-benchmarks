@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0",
+  "license": "Apache-2.0",
+  "description": "Fixed Handoff JSON schema for a single paid-social CPG static ad creative brief concept.",
+  "allowed_values": {
+    "lane": ["evergreen", "bundle", "bof_flash_sale"],
+    "render_mode": ["photo_plus_code", "ai_scene_plus_code", "all_in_one_ai", "iphone_shoot"],
+    "visual_style": ["studio", "editorial", "raw_phone_ugc", "native_paper"],
+    "ad_archetype": [
+      "product_card",
+      "split_comparison",
+      "editorial_card",
+      "editorial_diagram",
+      "zero_product",
+      "native_story",
+      "native_text"
+    ],
+    "reference_roles": ["layout_swipe", "real_texture_photo", "studio_text_truth", "brand_logo", "base_photo"],
+    "aspect_ratios": ["4:5", "3:4", "9:16", "1:1"]
+  },
+  "template": {
+    "id": "CASE_01",
+    "brand_id": "cairn-mineral",
+    "title": "Short Plain-English Concept Name",
+    "lane": "evergreen",
+    "ad_archetype": "product_card",
+    "render_mode": "all_in_one_ai",
+    "visual_style": "studio",
+    "buyer_angle": "One plain sentence stating why a cold shopper cares.",
+    "campaign_offer": "Exact canonical offer text from brand_spec.offers",
+    "promo_code": "",
+    "craft_locks": {
+      "skus_shown": ["cairn_box"],
+      "sku_quantity_and_arrangement": "One upright carton centered cleanly in the lower half.",
+      "canvas_background": "Warm off-white studio background (#F7F5F0), full-bleed.",
+      "typography_or_ink_style": "Clean geometric sans-serif bold display headline.",
+      "alignment_and_margins": "Centered along 50% vertical axis with 8% side margins."
+    },
+    "scene": {
+      "environment": "Sunlit kitchen pale oak countertop",
+      "lighting": "Soft natural morning daylight with grounded base contact shadow",
+      "camera": "Straight-on 50mm studio product photograph",
+      "props": ["Clear glass of chilled water beside the upright carton"],
+      "open_text_zone": "Top 45 percent open sunlit cream space"
+    },
+    "references": [
+      {
+        "path": "studio_refs/cairn_box_front.png",
+        "role": "studio_text_truth",
+        "note": "Exact carton label and proportion reference"
+      }
+    ],
+    "layout_zones": [
+      {
+        "zone_id": "eyebrow",
+        "position": "top center",
+        "text": "DAILY TRACE MINERALS",
+        "style": "small tracked uppercase charcoal sans"
+      },
+      {
+        "zone_id": "headline",
+        "position": "upper center",
+        "text": "Minerals your tap water leaves out.",
+        "style": "large bold slate-blue sans-serif"
+      },
+      {
+        "zone_id": "subhead",
+        "position": "under headline",
+        "text": "30 liquid sachets. Crisp citrus salt taste.",
+        "style": "medium charcoal sans"
+      },
+      {
+        "zone_id": "bullets",
+        "position": "mid left",
+        "text": [
+          "Tears open in 2 seconds",
+          "Zero chalky powder grit",
+          "30-day empty-box refund"
+        ],
+        "style": "short scannable list"
+      },
+      {
+        "zone_id": "cta_pill",
+        "position": "lower center",
+        "text": "TRY CAIRN MINERAL",
+        "style": "rounded slate-blue pill with white uppercase text"
+      }
+    ],
+    "variants": [
+      {
+        "variant_id": "CASE_01_4x5",
+        "aspect_ratio": "4:5",
+        "safe_zone_note": ""
+      }
+    ],
+    "meta_ad_copy": {
+      "primary_text": "Plain, compliant Meta primary text grounded in canonical brand facts.",
+      "headline": "Short Meta link headline",
+      "cta_button": "Shop Now"
+    }
+  }
+}

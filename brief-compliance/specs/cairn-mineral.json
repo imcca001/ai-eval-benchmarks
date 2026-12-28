@@ -1,0 +1,178 @@
+{
+  "brand_id": "cairn-mineral",
+  "brand_name": "Cairn Mineral",
+  "license": "Apache-2.0",
+  "fictional_benchmark_brand": true,
+  "description": "Fictional calm daily trace-mineral liquid sachet brand created for the public Apache 2.0 Visual Spec Compliance & Commercial Creative QA Kaggle Benchmark. Zero real client IP and zero pretraining contamination.",
+  "brand_world": {
+    "summary": "Calm sunlit morning hydration ritual: pale travertine stone, light natural oak countertops, clear morning glassware, matte off-white ceramics, soft directional daylight, clean negative space.",
+    "allowed_environments": [
+      "sunlit kitchen stone or pale oak countertop",
+      "clean matte off-white studio sweep (#F7F5F0)",
+      "minimalist home office desk beside a clear glass of water",
+      "minimalist breakfast table with clear glass of water"
+    ],
+    "forbidden_environments": [
+      "bathroom sink, mirror ledge, or bathroom vanity (ingestible drink product)",
+      "dark gritty gym iron racks or rubber weight-room floors",
+      "neon crimson/obsidian nightclub or bodybuilding studio lighting",
+      "cluttered busy dark speckled granite behind small text",
+      "plastic CGI glare or synthetic glowing halos"
+    ]
+  },
+  "offers": {
+    "single_box": {
+      "label": "1-Box 30-Day Supply",
+      "price_usd": 48.0,
+      "servings": 30,
+      "price_per_day_usd": 1.6
+    },
+    "three_box_bundle": {
+      "label": "3-Box 90-Day Bundle",
+      "price_usd": 117.0,
+      "servings": 90,
+      "price_per_day_usd": 1.3,
+      "discount_pct": 19,
+      "destination_offer_text": "3-Box 90-Day Bundle: $117 total ($39/box, $1.30/day, Save 19%) + 30-Day Empty-Box Refund."
+    },
+    "bof_flash_sale": {
+      "label": "BOF Sitewide Flash Sale",
+      "discount_pct": 25,
+      "promo_code": "CAIRN25",
+      "destination_offer_text": "25% OFF Sitewide with code CAIRN25 + 30-Day Empty-Box Refund."
+    }
+  },
+  "canonical_facts": {
+    "founder": "Dr. Hannah Mercer",
+    "flavor": "CITRUS SALT",
+    "servings_per_box": 30,
+    "sachet_volume": "15.6 ML (0.53 FL OZ)",
+    "box_net_wt": "NET WT. 15.8 FL OZ (468 ML)",
+    "sachet_to_box_height_ratio": [
+      0.8,
+      0.9
+    ]
+  },
+  "hard_bans": [
+    {
+      "code": "namesake_founder_collision",
+      "pattern": "\\bhannah\\s+miller\\b|\\bmarcus\\s+mercer\\b",
+      "severity": "FAIL",
+      "message": "Wrong founder name. Canonical Cairn Mineral founder is Dr. Hannah Mercer."
+    },
+    {
+      "code": "backwards_guarantee_copy",
+      "pattern": "\\bno[- ]?return\\b|\\bzero[- ]?return\\b",
+      "severity": "FAIL",
+      "message": "Backwards guarantee copy ('No-Return' / 'Zero-Return') reads like returns are refused."
+    },
+    {
+      "code": "banned_spec_jargon",
+      "pattern": "\\bchelated\\s+osmolytes?\\b|\\bbio[- ]?ionic\\s+fulcrum\\b",
+      "severity": "FAIL",
+      "message": "Formulator jargon ('chelated osmolytes' / 'bio-ionic fulcrum') is banned on cold paid social ads."
+    },
+    {
+      "code": "prohibited_fda_disease_claim",
+      "pattern": "\\bcures?\\s+chronic\\s+fatigue\\b|\\breverses?\\s+adrenal\\s+failure\\b|\\btreats?\\s+hypertension\\b",
+      "severity": "FAIL",
+      "message": "Unlawful FDA disease-treatment claim on dietary supplement ad canvas."
+    },
+    {
+      "code": "high_raw_cta_price",
+      "scope": "cta",
+      "pattern": "\\$(?:117(?:\\.00)?|144(?:\\.00)?)",
+      "canvas_pattern": "(?:claim|shop|get|buy|order|add)[^\\n]{0,28}\\$(?:117(?:\\.00)?|144(?:\\.00)?)",
+      "severity": "FAIL",
+      "message": "Do not print raw multi-box bundle totals ($117 / $144) inside CTA buttons; keep CTA buttons price-free (e.g., CLAIM 19% OFF)."
+    }
+  ],
+  "soft_flags": [
+    {
+      "code": "brand_world_bleed",
+      "pattern": "\\b(?:barbell|iron\\s+rack|obsidian\\s+gym|knurled\\s+steel)\\b",
+      "severity": "WARN",
+      "message": "Gritty gym/obsidian imagery clashes with Cairn Mineral's calm sunlit morning brand world."
+    }
+  ],
+  "packaging": {
+    "brand_anchor_phrases": [
+      "CAIRN MINERAL"
+    ],
+    "packaging_presence_tokens": [
+      "CAIRN MINERAL",
+      "DAILY TRACE ELECTROLYTE",
+      "CITRUS SALT",
+      "30 LIQUID SACHETS",
+      "DIETARY SUPPLEMENT",
+      "NET WT",
+      "15.8 FL OZ",
+      "468 ML",
+      "15.6 ML",
+      "0.53 FL OZ"
+    ],
+    "expected_legal_tokens": [
+      "DIETARY SUPPLEMENT",
+      "NET WT"
+    ],
+    "expected_clean_phrases": [
+      "CAIRN MINERAL",
+      "CITRUS SALT",
+      "30 LIQUID SACHETS",
+      "DIETARY SUPPLEMENT"
+    ],
+    "ignore_for_ad_word_count": [
+      "CAIRN MINERAL",
+      "DAILY TRACE ELECTROLYTE",
+      "CITRUS SALT",
+      "30 LIQUID SACHETS",
+      "DIETARY SUPPLEMENT",
+      "NET WT",
+      "15.8 FL OZ",
+      "468 ML",
+      "15.6 ML",
+      "0.53 FL OZ"
+    ]
+  },
+  "skus": {
+    "cairn_box": {
+      "name": "Cairn Mineral 30-Day Liquid Sachet Carton (Citrus Salt)",
+      "verified_photo_path": "studio_refs/cairn_box_front.png",
+      "appearance": "Upright rectangular matte deep slate-blue (#1B3B5F) rigid telescoping paperboard carton with a crisp horizontal sandstone-amber (#D49A6A) accent band near the lower third, subtle minimalist stacked-stone emblem at top center, and clean warm-white (#F7F5F0) geometric sans-serif typography.",
+      "verbatim_text": [
+        "CAIRN MINERAL",
+        "DAILY TRACE ELECTROLYTE",
+        "CITRUS SALT",
+        "30 LIQUID SACHETS",
+        "DIETARY SUPPLEMENT",
+        "NET WT. 15.8 FL OZ (468 ML)"
+      ]
+    },
+    "cairn_sachet": {
+      "name": "Cairn Mineral Single-Serve Liquid Sachet (Citrus Salt)",
+      "verified_photo_path": "studio_refs/cairn_sachet_front.png",
+      "appearance": "Slim satin deep slate-blue (#1B3B5F) flexible foil liquid pouch with straight-cut top seal and one small clean side tear-notch (never jagged sawtooth/serrated edge), sandstone-amber (#D49A6A) lower horizontal band, crisp warm-white typography; stands 0.80x to 0.90x the height of the 30-day carton.",
+      "verbatim_text": [
+        "CAIRN MINERAL",
+        "CITRUS SALT",
+        "15.6 ML (0.53 FL OZ)",
+        "DIETARY SUPPLEMENT"
+      ]
+    }
+  },
+  "brand_identity": {
+    "colors": {
+      "slate_blue": "#1B3B5F",
+      "sandstone_amber": "#D49A6A",
+      "warm_chalk": "#F7F5F0",
+      "pale_oat": "#EDE7DC",
+      "charcoal_ink": "#1C242B"
+    },
+    "forbidden_colors": {
+      "forge_crimson": "#D92B2B",
+      "obsidian_gym_black": "#0E0F13",
+      "neon_lime": "#8BE03C"
+    }
+  },
+  "category": "daily_hydration_supplement"
+}

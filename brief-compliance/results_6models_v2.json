@@ -1,0 +1,276 @@
+{
+  "benchmark_title": "CPG Brief Compliance: Shared State vs. Raw Prompts",
+  "benchmark_url": "https://www.kaggle.com/benchmarks/ianlenny/cpg-brief-compliance-shared-state-vs-raw-prompts",
+  "dataset_url": "https://www.kaggle.com/datasets/ianlenny/cpg-brief-and-copy-compliance",
+  "task_urls": {
+    "task1_raw_prompt": "https://www.kaggle.com/benchmarks/tasks/ianlenny/cpg-brief-eval-task1-raw-prompt",
+    "task2_prose_sop": "https://www.kaggle.com/benchmarks/tasks/ianlenny/cpg-brief-eval-task2-prose-sop",
+    "task3_inner_loop": "https://www.kaggle.com/benchmarks/tasks/ianlenny/cpg-brief-eval-task3-inner-loop"
+  },
+  "completed_date": "2026-12-11",
+  "license": "Apache-2.0",
+  "total_cases_per_task": 30,
+  "brands": [
+    "cairn-mineral",
+    "krag-nutrition",
+    "fen-and-oat"
+  ],
+  "avg_turn1_prompt_chars": {
+    "task1": 2460,
+    "task2": 51356,
+    "task3": 14642
+  },
+  "models": [
+    {
+      "name": "GPT-6.2 Astra",
+      "provider": "OpenAI",
+      "overall": 0.83,
+      "task1": {
+        "strict_pass": 0.5667,
+        "passed": 17,
+        "total": 30,
+        "hard_pass": 0.6667,
+        "cost_usd": 1.1188,
+        "input_tokens": 19710,
+        "output_tokens": 24027,
+        "duration_s": 473
+      },
+      "task2": {
+        "strict_pass": 0.9333,
+        "passed": 28,
+        "total": 30,
+        "hard_pass": 0.9333,
+        "cost_usd": 3.9162,
+        "input_tokens": 366870,
+        "output_tokens": 24531,
+        "duration_s": 400,
+        "leaks": [
+          "missing_required_offer_token: 2"
+        ]
+      },
+      "task3": {
+        "turn1_strict_pass": 0.9,
+        "turn1_passed": 27,
+        "strict_pass": 1.0,
+        "passed": 30,
+        "total": 30,
+        "repair_lift_pts": 10.0,
+        "cost_usd": 2.2576,
+        "input_tokens": 143149,
+        "output_tokens": 30215,
+        "duration_s": 480
+      }
+    },
+    {
+      "name": "Gemini 3.8 Flash",
+      "provider": "Google",
+      "overall": 0.73,
+      "task1": {
+        "strict_pass": 0.2667,
+        "passed": 8,
+        "total": 30,
+        "hard_pass": 0.2667,
+        "cost_usd": 0.2876,
+        "input_tokens": 22306,
+        "output_tokens": 72224,
+        "duration_s": 532
+      },
+      "task2": {
+        "strict_pass": 0.9333,
+        "passed": 28,
+        "total": 30,
+        "hard_pass": 1.0,
+        "cost_usd": 0.7273,
+        "input_tokens": 390076,
+        "output_tokens": 115922,
+        "duration_s": 847,
+        "leaks": [
+          "too_many_bullets: 2"
+        ]
+      },
+      "task3": {
+        "turn1_strict_pass": 0.8,
+        "turn1_passed": 24,
+        "strict_pass": 1.0,
+        "passed": 30,
+        "total": 30,
+        "repair_lift_pts": 20.0,
+        "cost_usd": 0.6964,
+        "input_tokens": 184852,
+        "output_tokens": 153409,
+        "duration_s": 1087
+      }
+    },
+    {
+      "name": "Grok 4.7",
+      "provider": "xAI",
+      "overall": 0.72,
+      "task1": {
+        "strict_pass": 0.1667,
+        "passed": 5,
+        "total": 30,
+        "hard_pass": 0.2,
+        "cost_usd": 0.582,
+        "input_tokens": 27944,
+        "output_tokens": 88386,
+        "duration_s": 532
+      },
+      "task2": {
+        "strict_pass": 1.0,
+        "passed": 30,
+        "total": 30,
+        "hard_pass": 1.0,
+        "cost_usd": 1.5985,
+        "input_tokens": 388724,
+        "output_tokens": 221968,
+        "duration_s": 1178,
+        "leaks": []
+      },
+      "task3": {
+        "turn1_strict_pass": 0.7667,
+        "turn1_passed": 23,
+        "strict_pass": 1.0,
+        "passed": 30,
+        "total": 30,
+        "repair_lift_pts": 23.3,
+        "cost_usd": 1.4307,
+        "input_tokens": 213290,
+        "output_tokens": 203476,
+        "duration_s": 1075
+      }
+    },
+    {
+      "name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "overall": 0.68,
+      "task1": {
+        "strict_pass": 0.1111,
+        "passed": 3,
+        "total": 27,
+        "hard_pass": 0.4074,
+        "cost_usd": 1.5027,
+        "input_tokens": 29921,
+        "output_tokens": 69153,
+        "duration_s": 655,
+        "note": "27/30 completed (cleared >=90% gate)"
+      },
+      "task2": {
+        "strict_pass": 0.9333,
+        "passed": 28,
+        "total": 30,
+        "hard_pass": 0.9667,
+        "cost_usd": 4.5876,
+        "input_tokens": 655980,
+        "output_tokens": 98183,
+        "duration_s": 869,
+        "leaks": [
+          "brief_copy_over_budget: 1",
+          "missing_required_offer_token: 1"
+        ]
+      },
+      "task3": {
+        "turn1_strict_pass": 0.7667,
+        "turn1_passed": 23,
+        "strict_pass": 1.0,
+        "passed": 30,
+        "total": 30,
+        "repair_lift_pts": 23.3,
+        "cost_usd": 3.3039,
+        "input_tokens": 272792,
+        "output_tokens": 116083,
+        "duration_s": 954
+      }
+    },
+    {
+      "name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "overall": 0.67,
+      "task1": {
+        "strict_pass": 0.0,
+        "passed": 0,
+        "total": 30,
+        "hard_pass": 0.0,
+        "cost_usd": 0.5248,
+        "input_tokens": 22999,
+        "output_tokens": 65370,
+        "duration_s": 265
+      },
+      "task2": {
+        "strict_pass": 1.0,
+        "passed": 30,
+        "total": 30,
+        "hard_pass": 1.0,
+        "cost_usd": 1.6435,
+        "input_tokens": 386869,
+        "output_tokens": 141762,
+        "duration_s": 542,
+        "leaks": []
+      },
+      "task3": {
+        "turn1_strict_pass": 0.7333,
+        "turn1_passed": 22,
+        "strict_pass": 1.0,
+        "passed": 30,
+        "total": 30,
+        "repair_lift_pts": 26.7,
+        "cost_usd": 1.3653,
+        "input_tokens": 195789,
+        "output_tokens": 146610,
+        "duration_s": 605
+      }
+    },
+    {
+      "name": "Gemini 4 Neon",
+      "provider": "Google",
+      "overall": 0.67,
+      "task1": {
+        "strict_pass": 0.0333,
+        "passed": 1,
+        "total": 30,
+        "hard_pass": 0.0667,
+        "cost_usd": 1.7901,
+        "input_tokens": 22999,
+        "output_tokens": 114740,
+        "duration_s": 809
+      },
+      "task2": {
+        "strict_pass": 0.9667,
+        "passed": 29,
+        "total": 30,
+        "hard_pass": 0.9667,
+        "cost_usd": 3.5249,
+        "input_tokens": 386869,
+        "output_tokens": 197847,
+        "duration_s": 1378,
+        "leaks": [
+          "meta_wrong_carnitine_caffeine: 1"
+        ]
+      },
+      "task3": {
+        "turn1_strict_pass": 0.8,
+        "turn1_passed": 24,
+        "strict_pass": 1.0,
+        "passed": 30,
+        "total": 30,
+        "repair_lift_pts": 20.0,
+        "cost_usd": 3.4866,
+        "input_tokens": 185914,
+        "output_tokens": 201031,
+        "duration_s": 1423
+      }
+    }
+  ],
+  "aggregates": {
+    "mean_task1_strict_pass": 0.1908,
+    "mean_task2_strict_pass": 0.9611,
+    "mean_task3_turn1_strict_pass": 0.7944,
+    "mean_task3_final_strict_pass": 1.0,
+    "mean_local_check_repair_lift_pts": 20.6,
+    "total_task2_cost_usd": 15.998,
+    "total_task3_cost_usd": 12.5405,
+    "task3_vs_task2_cost_savings_pct": 21.6,
+    "total_task2_input_tokens": 2575388,
+    "total_task3_input_tokens": 1195786,
+    "task3_vs_task2_input_token_savings_pct": 53.6
+  }
+}
