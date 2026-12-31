@@ -46,10 +46,10 @@ Six vision models evaluated on 30 pairs of defective vs. corrected synthetic ads
 
 Harness bug caught during runs: parallel requests triggered HTTP 429 rate limits that silently recorded as 0% model scores. The notebooks switched to sequential retries with backoff and a 90% completion threshold before scoring (note: a 90% threshold still permits missing cases and should be checked for non-random drop-outs before trusting rankings).
 
-## Write-ups
+## Live Benchmarks & Datasets
 
-- [Why Big Brand Rule Docs Still Leak](https://ianlenny700418.substack.com/p/why-big-brand-rule-docs-still-leak)
-- [Testing vision models on 30 pairs of synthetic ads](https://ianlenny700418.substack.com/p/why-frontier-vision-models-fail-1)
+- [CPG Brief Compliance: Shared State vs. Raw Prompts (Kaggle Benchmark)](https://www.kaggle.com/benchmarks/ianlenny/cpg-brief-compliance-shared-state-vs-raw-prompts) · [Dataset](https://www.kaggle.com/datasets/ianlenny/cpg-brief-and-copy-compliance)
+- [CPG Visual Spec Compliance & Multimodal Defect QA (Kaggle Benchmark)](https://www.kaggle.com/benchmarks/ianlenny/cpg-visual-spec-compliance-and-multimodal-defect-qa)
 
 ## Running tests
 
